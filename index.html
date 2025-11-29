@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤ 致煊煊的表白书</title>
+    <style>
+        /* 保持所有原有的CSS样式不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            background: #1a1a1a;
+            font-family: "SimSun", "STKaiti", "楷体", serif;
+            user-select: none;
+            color: #8B4513;
+        }
+
+        /* 开始屏幕样式 */
+        #startScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #2c0c0c, #4a1c1c);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #D4AF37;
+            text-align: center;
+        }
+        .start-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+            letter-spacing: 8px;
+        }
+        .start-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            color: #E8D8B8;
+        }
+        #startButton {
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+            color: #2c0c0c;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s;
+            font-family: "SimSun", serif;
+        }
+        #startButton:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* 音乐提示 */
+        #musicHint {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #ff4d4d;
+            font-family: "Microsoft YaHei", sans-serif;
+            z-index: 10001;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        /* 音乐播放器样式 */
+        #musicPlayer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 6000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            border-radius: 20px;
+            display: none;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        /* 音乐上传弹窗 */
+        #musicUploadModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .upload-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .upload-title {
+            color: #ff4d4d;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .upload-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .upload-button {
+            background: linear-gradient(45deg, #ff4d4d, #ff3333);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .upload-button:hover {
+            transform: scale(1.05);
+        }
+        .skip-button {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+        .skip-button:hover {
+            opacity: 1;
+        }
+
+        /* 其他所有CSS样式保持不变... */
+        /* 古风书信屏幕样式 */
+        #letterScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect width="100" height="100" fill="none" stroke="%238B4513" stroke-width="1"/></svg>'), linear-gradient(to bottom, #F5E6D3, #E8D8B8);
+            z-index: 9000;
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .letter-container {
+            background: #FFF8E1;
+            padding: 40px 30px;
+            max-width: 100%;
+            border: 8px double #8B4513;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(139, 69, 19, 0.3);
+            position: relative;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><path d="M0,0 L100,100 M100,0 L0,100" stroke="%238B4513" stroke-width="1"/></svg>');
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
+            -webkit-overflow-scrolling: touch;
+        }
+        .letter-title {
+            text-align: center;
+            font-size: 28px;
+            color: #8B4513;
+            margin-bottom: 30px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            border-bottom: 2px solid #8B4513;
+            padding-bottom: 15px;
+        }
+        .letter-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #5D4037;
+            text-align: justify;
+            text-indent: 2em;
+            letter-spacing: 0.5px;
+        }
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+        .letter-signature {
+            text-align: right;
+            font-size: 14px;
+            color: #8B4513;
+            margin-top: 40px;
+            line-height: 1.6;
+            border-top: 1px solid #8B4513;
+            padding-top: 20px;
+        }
+        .highlight {
+            color: #B22222;
+            font-weight: bold;
+        }
+        .love-poem {
+            text-align: center;
+            font-style: italic;
+            margin: 20px 0;
+            color: #8B4513;
+            border: 1px solid #8B4513;
+            padding: 15px;
+            background: rgba(139, 69, 19, 0.05);
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        #continueToRomance {
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            color: #FFF8E1;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-family: "SimSun", serif;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+            align-self: center;
+            position: sticky;
+            bottom: 10px;
+            z-index: 10;
+        }
+        #continueToRomance:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.6);
+        }
+
+        /* 手机适配 */
+        @media (max-width: 768px) {
+            .start-title {
+                font-size: 32px;
+                letter-spacing: 5px;
+            }
+            .start-subtitle {
+                font-size: 16px;
+            }
+            #startButton {
+                padding: 15px 40px;
+                font-size: 18px;
+            }
+            .letter-container {
+                padding: 30px 20px;
+                max-height: calc(100vh - 140px);
+            }
+            .letter-title {
+                font-size: 24px;
+                letter-spacing: 4px;
+                margin-bottom: 25px;
+            }
+            .letter-content {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+            .love-poem {
+                font-size: 13px;
+                padding: 12px;
+            }
+            .letter-signature {
+                font-size: 13px;
+                margin-top: 30px;
+            }
+            #musicPlayer {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+                max-width: none;
+            }
+            .upload-container {
+                padding: 20px;
+                margin: 20px;
+            }
+            .upload-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .start-title {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+            .letter-container {
+                padding: 25px 15px;
+            }
+            .letter-title {
+                font-size: 22px;
+            }
+            .letter-content {
+                font-size: 14px;
+            }
+        }
+
+        /* 滚动条样式 */
+        .letter-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-container::-webkit-scrollbar-track {
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 3px;
+        }
+        .letter-container::-webkit-scrollbar-thumb {
+            background: #8B4513;
+            border-radius: 3px;
+        }
+
+        /* 浪漫表白屏幕 */
+        #romanceScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff4d4d, #ff3333, #ff6b6b);
+            z-index: 8000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .romance-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .romance-content {
+            max-width: 700px;
+        }
+        .romance-text {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 20px;
+            line-height: 1.6;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #continueToConfession {
+            background: white;
+            color: #ff4d4d;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            display: none;
+            transition: all 0.3s;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        #continueToConfession:hover {
+            transform: scale(1.05);
+        }
+
+        /* 表白对话框 */
+        #dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            text-align: center;
+            z-index: 7000;
+            width: 450px;
+            display: none;
+        }
+        #dialog h2 {
+            color: #ff4d4d;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        #yesBtn, #noBtn {
+            margin: 15px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d4d, #ff3333);
+            color: white;
+        }
+        #yesBtn:hover {
+            transform: scale(1.05);
+        }
+        #noBtn {
+            background: linear-gradient(45deg, #666, #555);
+            color: white;
+            position: relative;
+        }
+
+        /* 庆祝效果 */
+        #celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ff4d4d, #ff3333, #ff6b6b);
+        }
+        .big-heart {
+            font-size: 200px;
+            color: #ff4d4d;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: firework 2s ease-out forwards;
+        }
+        @keyframes firework {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        .success-message {
+            color: white;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 画布和爱心 */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d4d;
+            animation: float 4s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(15deg); }
+        }
+
+        /* 卷轴装饰 */
+        .scroll-decoration {
+            position: absolute;
+            width: 50px;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="200" viewBox="0 0 50 200"><path d="M0,0 Q25,-20 50,0 Q25,20 0,0 M0,200 Q25,180 50,200 Q25,220 0,200" fill="%238B4513" opacity="0.3"/></svg>') repeat-y;
+            top: 0;
+        }
+        .scroll-left { left: 0; }
+        .scroll-right { right: 0; }
+
+        /* 音乐上传区域 */
+        .music-upload {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        .music-upload-title {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .music-upload-hint {
+            color: #999;
+            margin-top: 5px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐提示 -->
+    <div id="musicHint">🎵 点击播放按钮开始音乐</div>
+
+    <!-- 音乐上传弹窗 -->
+    <div id="musicUploadModal">
+        <div class="upload-container">
+            <div class="upload-title">🎵 上传背景音乐</div>
+            <div class="upload-description">
+                在线音乐加载失败，请上传本地音乐文件来为表白增添浪漫氛围<br>
+                支持 MP3、WAV 等音频格式
+            </div>
+            <input type="file" id="musicFileInput" accept="audio/*" style="display: none;">
+            <button class="upload-button" id="selectMusicBtn">选择音乐文件</button>
+            <div style="margin-top: 15px;">
+                <button class="skip-button" id="skipUploadBtn">跳过，不使用音乐</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 开始屏幕 -->
+    <div id="startScreen">
+        <div class="start-title">💖 致煊煊的表白书 💖</div>
+        <div class="start-subtitle">—— 点击开启，阅我心意 ——</div>
+        <button id="startButton">展卷阅情</button>
+    </div>
+
+    <!-- 古风书信屏幕 -->
+    <div id="letterScreen">
+        <div class="scroll-decoration scroll-left"></div>
+        <div class="scroll-decoration scroll-right"></div>
+        <div class="letter-container">
+            <div class="letter-title">💌 致张煊卿表白书 💌</div>
+
+            <div class="letter-content">
+                <p>今有张家之女，名曰<span class="highlight">张煊</span>，温婉贤淑，知书达理，品性如兰，清雅自持，实乃世间难得之佳人。</p>
+
+                <p>卿眉目清雅，自带温婉风华，顾盼间自有温柔气力；</p>
+                <p>性情通透，待人以诚而不失分寸，处事以智而兼具温度。</p>
+                <p>静时如秋水映月，清宁雅致；动时如春风拂柳，灵动温婉，</p>
+                <p>一言一行皆合君子所慕，一颦一笑尽是岁月温柔。</p>
+
+                <div class="love-poem">
+                    缘起长城，情定今生<br>
+                    九月相逢，恰似故人
+                </div>
+
+                <p>忆昔相识于长城所，彼时九月将尽，吾将辞旧职远去，</p>
+                <p>心绪虽有不舍，然卿恰临吾工位之侧，宛若清风入怀，驱散离别之绪。</p>
+                <p>初见时，暗香浮动自卿身，清冽雅致，便知卿是有雅趣、有气度之人，</p>
+                <p>沉静之中自有风情。</p>
+                <p>言谈温柔婉转，应答得体，情商卓然，待人至诚，</p>
+                <p>彼时便心生好感，唯觉与卿相识，实乃离职前之幸事。</p>
+
+                <div class="love-poem">
+                    清歌绕梁三日暖<br>
+                    朝夕相伴意绵长
+                </div>
+
+                <p>国庆之后，机缘渐多。雅室对坐，卿展声而歌，清润婉转，如沐春风，余音绕梁；</p>
+                <p>吾虽不擅音律，却沉醉于卿之清韵，满心欢喜。</p>
+                <p>继而卿邀吾同游冰场，执手相教之时，暖意自掌心蔓延，心动不已；</p>
+                <p>席间小聚，惊见卿眼眸澄澈，宛若星子，顾盼间炯炯有神；</p>
+                <p>同玩雅戏，品珍馐、话闲情，朝夕相伴间，</p>
+                <p>更觉卿之容仪温婉，气质如兰，性情通透，相处惬意自在。</p>
+                <p>往后数次同游，点滴时光皆成珍忆，卿之身影，渐入吾心，挥之不去。</p>
+
+                <div class="love-poem">
+                    烟花璀璨映卿颜<br>
+                    情根深种心相连
+                </div>
+
+                <p>后吾赴海南，相隔千里，思念之情日笃，夜不能寐，</p>
+                <p>方知"一日不见，如三秋兮"并非虚言。</p>
+                <p>游乐园中，与卿共闯奇境鬼屋，携手并肩，嬉笑相伴，暖意盈怀;</p>
+                <p>夜幕降临，共赏漫天烟花，星河璀璨，光影映卿颜，浪漫难言，更觉情根深种。</p>
+                <p>卿愿予吾观察之期，此份信任，吾倍加珍视。</p>
+
+                <p>卿年方三十，沉稳通透；吾年二十五，意气风发，</p>
+                <p>年龄之差，非为阻碍，反为互补，</p>
+                <p>愿以吾之热忱，暖卿之岁月；以吾之担当，护卿之周全。</p>
+
+                <div class="love-poem">
+                    暗香浮动萦心魄<br>
+                    星眸流转动魂牵
+                </div>
+
+                <p>卿之暗香、明眸、温言、至诚，皆刻入吾心。</p>
+                <p>吾常憧憬与卿之未来：一屋两人，三餐四季，朝暮相伴，</p>
+                <p>闲时同游山水，忙时互勉扶持；</p>
+                <p>纵世事无常，风雨来袭，吾必不离不弃，与卿休戚与共；</p>
+                <p>纵使岁月流转，生老病死，吾亦执卿之手，白首不相离。</p>
+
+                <div class="love-poem">
+                    执子之手，与子偕老<br>
+                    倾我至诚，护卿一生
+                </div>
+
+                <p>今以肺腑之言，敬表心意：<span class="highlight">张煊</span>，心悦卿久矣，</p>
+                <p>愿以余生为聘，护卿一生安稳，予卿一世欢颜。</p>
+                <p>不知卿是否愿卸下心防，与吾共赴往后岁岁年年，</p>
+                <p>让岁月见证此情不渝？</p>
+
+                <p>此言此心，天地为证，日月可鉴！</p>
+            </div>
+
+            <div class="letter-signature">
+                <p>表白人：<span class="highlight">杨帅盟</span></p>
+                <p>被表白人：<span class="highlight">张煊</span></p>
+                <p>公正机关：🐹 <span class="highlight">无敌可爱小浣熊</span></p>
+                <p>公正日期：<span class="highlight">二零二五年十一月三十日</span></p>
+            </div>
+        </div>
+
+        <button id="continueToRomance">💕 继续感受我的心意 →</button>
+    </div>
+
+    <!-- 浪漫表白屏幕 -->
+    <div id="romanceScreen">
+        <div class="romance-title">💞 致张煊：往后余生，唯愿与你 💞</div>
+        <div class="romance-content">
+            <div class="romance-text fade-in" id="romance1">遇见你，是藏在时光里的幸运。<br>没有轰轰烈烈的铺垫，却成了我心头最珍贵的馈赠。</div>
+            <div class="romance-text fade-in" id="romance2">你的出现，像给我的世界补全了拼图。<br>那些平淡的日常，因为有你，开始闪着温柔的光。</div>
+            <div class="romance-text fade-in" id="romance3">我喜欢看你笑，眉眼弯弯，眼底盛着星光，<br>能驱散所有阴霾与疲惫，让平凡的瞬间都变得滚烫。<br>我喜欢你说话的声音，温柔又有力量，<br>无论是碎碎念的闲聊，还是认真分享的模样，<br>都让我忍不住凑近，细细倾听。</div>
+            <div class="romance-text fade-in" id="romance4">我喜欢你的一切，<br>喜欢你的真诚通透，喜欢你的从容有度，<br>喜欢你的小调皮，也喜欢你的坚定，<br>每一面的你，都让我满心欢喜。</div>
+            <div class="romance-text fade-in" id="romance5">我知道自己并不完美，<br>有时会忘性大，漏掉细碎的事情，<br>常常因工作奔波，难免有别离的牵挂，<br>能力也尚有不足，偶尔会让你担心。<br>但我愿意为你，一点点变好，<br>把你的话记在心上，把陪伴放在优先，<br>努力扛起责任，成为能让你依靠的臂膀。</div>
+            <div class="romance-text fade-in" id="romance6">想和你看遍世间美景，<br>不必是远方的名山大川，<br>哪怕是街角的春樱、郊外的秋霜，<br>只要身边是你，便是人间好风光。<br>想和你尝遍人间美味，<br>不管是街边小摊的烟火气，还是家里餐桌的家常菜，<br>慢慢吃，细细聊，把日子过成诗行。</div>
+            <div class="romance-text fade-in" id="romance7">想和你慢慢变老，<br>从朝夕相伴到白发苍苍，<br>一起经历风雨，一起收藏暖阳，<br>让岁月在彼此的陪伴里，变得悠长。</div>
+            <div class="romance-text fade-in" id="romance8">在我心里，你是最好的模样，<br>没有华丽的修饰，只有纯粹的欣赏，<br>没有人能替代你在我心中的位置，<br>你是我最想珍惜的时光。</div>
+            <div class="romance-text fade-in" id="romance9">你是我想要共度余生的人，<br>不是一时兴起的冲动，而是深思熟虑的笃定。</div>
+            <div class="romance-text fade-in" id="romance10">所以，我想问你：<br>你愿意给我一个机会，接纳我的不完美，<br>让我走进你的世界，用真诚待你，用陪伴暖你，<br>用余生的努力，回应你的信任，<br>把往后的每一个朝暮，都变成我们的故事。</div>
+        </div>
+        <button id="continueToConfession">💖 我准备好回答了 →</button>
+    </div>
+
+    <!-- 庆祝效果 -->
+    <div id="celebration">
+        <div class="big-heart">💖</div>
+        <div class="success-message">💕往后余生，定不负卿💕</div>
+    </div>
+
+    <!-- 音乐播放器 -->
+    <div id="musicPlayer">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="color: #ff4d4d; margin-right: 10px;">🎵 背景音乐</span>
+            <button id="musicControl" style="background: #ff4d4d; color: white; border: none; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-size: 14px;">播放音乐</button>
+        </div>
+        <div style="display: flex; align-items: center; margin-top: 8px;">
+            <span style="color: #666; font-size: 12px; margin-right: 10px;">音量:</span>
+            <input type="range" id="volumeControl" style="flex: 1;" min="0" max="1" step="0.1" value="0.7">
+        </div>
+        <div id="musicStatus" style="color: #666; font-size: 12px; margin-top: 5px; text-align: center;">点击播放按钮</div>
+
+        <!-- 音乐上传区域 -->
+        <div class="music-upload">
+            <div class="music-upload-title">上传本地音乐文件:</div>
+            <input type="file" id="localMusic" accept="audio/*" style="width: 100%; font-size: 12px;">
+            <div class="music-upload-hint">支持 MP3, WAV 等格式</div>
+        </div>
+    </div>
+
+    <!-- 爱心容器 -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- 表白对话框 -->
+    <div id="dialog">
+        <h2>💖 煊煊，你愿意做我的女朋友吗？ 💖</h2>
+        <p style="color: #666; margin-bottom: 25px; font-size: 16px;">让我用余生来证明我有多爱你</p>
+        <button id="yesBtn">💕 我愿意！</button>
+        <button id="noBtn">😢 再想想</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        // 元素获取
+        const startScreen = document.getElementById('startScreen');
+        const startButton = document.getElementById('startButton');
+        const letterScreen = document.getElementById('letterScreen');
+        const continueToRomance = document.getElementById('continueToRomance');
+        const romanceScreen = document.getElementById('romanceScreen');
+        const continueToConfession = document.getElementById('continueToConfession');
+        const dialog = document.getElementById('dialog');
+        const musicPlayer = document.getElementById('musicPlayer');
+        const musicControl = document.getElementById('musicControl');
+        const volumeControl = document.getElementById('volumeControl');
+        const musicStatus = document.getElementById('musicStatus');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const canvas = document.getElementById('canvas');
+        const hearts = document.getElementById('hearts');
+        const celebration = document.getElementById('celebration');
+        const musicHint = document.getElementById('musicHint');
+        const localMusicInput = document.getElementById('localMusic');
+        const musicUploadModal = document.getElementById('musicUploadModal');
+        const selectMusicBtn = document.getElementById('selectMusicBtn');
+        const skipUploadBtn = document.getElementById('skipUploadBtn');
+        const musicFileInput = document.getElementById('musicFileInput');
+        const ctx = canvas.getContext('2d');
+
+        // 音乐相关变量
+        let audio;
+        let isPlaying = false;
+        let isAudioLoaded = false;
+        let audioSource = 'none'; // 'none', 'local', 'online'
+        let showUploadModal = true; // 控制是否显示上传弹窗
+
+        // 设置画布大小
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 显示音乐提示
+        function showMusicHint(message, duration = 3000) {
+            musicHint.innerHTML = message;
+            musicHint.style.display = 'block';
+            setTimeout(() => {
+                musicHint.style.display = 'none';
+            }, duration);
+        }
+
+        // 显示音乐上传弹窗
+        function showMusicUploadModal() {
+            if (showUploadModal) {
+                musicUploadModal.style.display = 'flex';
+            }
+        }
+
+        // 隐藏音乐上传弹窗
+        function hideMusicUploadModal() {
+            musicUploadModal.style.display = 'none';
+            showUploadModal = false;
+        }
+
+        // 初始化音频
+        function initAudio() {
+            try {
+                audio = new Audio();
+
+                // 设置音频属性
+                audio.volume = volumeControl.value;
+                audio.loop = true;
+
+                console.log('开始初始化音频...');
+                musicStatus.textContent = '初始化中...';
+
+                // 尝试加载在线音乐
+                loadOnlineMusic();
+
+                return true;
+            } catch (error) {
+                console.error('音频初始化失败:', error);
+                musicStatus.textContent = '初始化失败';
+                return false;
+            }
+        }
+
+        // 加载在线音乐
+        function loadOnlineMusic() {
+            // 尝试多个可能的文件路径
+            const audioPaths = [
+                'https://cdn.jsdelivr.net/gh/Franciss976/Letter-for-xuan/当你.mp3',
+                'https://raw.githubusercontent.com/Franciss976/Letter-for-xuan/main/当你.mp3',
+                '当你.mp3',
+                './当你.mp3',
+                '林俊杰 - 当你.mp3',
+                './林俊杰 - 当你.mp3'
+            ];
+
+            let currentPathIndex = 0;
+
+            function tryNextPath() {
+                if (currentPathIndex >= audioPaths.length) {
+                    console.log('所有在线音频路径都失败了，显示上传弹窗');
+                    musicStatus.textContent = '等待上传本地音乐';
+                    // 显示上传弹窗
+                    setTimeout(showMusicUploadModal, 1000);
+                    return;
+                }
+
+                const path = audioPaths[currentPathIndex];
+                console.log('尝试加载音频路径:', path);
+
+                audio.src = path;
+                audio.load();
+
+                // 设置超时
+                const loadTimeout = setTimeout(() => {
+                    console.log('音频加载超时，尝试下一个路径');
+                    currentPathIndex++;
+                    tryNextPath();
+                }, 3000);
+
+                audio.addEventListener('canplaythrough', function() {
+                    clearTimeout(loadTimeout);
+                    console.log('音频加载成功:', path);
+                    isAudioLoaded = true;
+                    audioSource = 'online';
+                    musicStatus.textContent = '准备播放';
+                    showMusicHint('🎵 音乐加载成功，点击播放');
+                    hideMusicUploadModal(); // 隐藏上传弹窗
+                });
+
+                audio.addEventListener('error', function(e) {
+                    clearTimeout(loadTimeout);
+                    console.error('音频加载失败:', path, e);
+                    currentPathIndex++;
+                    setTimeout(tryNextPath, 500);
+                });
+            }
+
+            tryNextPath();
+        }
+
+        // 处理文件选择按钮点击
+        selectMusicBtn.addEventListener('click', function() {
+            musicFileInput.click();
+        });
+
+        // 处理文件选择
+        musicFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                audio.src = objectUrl;
+                audio.load();
+
+                audio.addEventListener('canplaythrough', function() {
+                    isAudioLoaded = true;
+                    audioSource = 'local';
+                    musicStatus.textContent = '本地音乐已加载';
+                    showMusicHint('🎵 音乐加载成功，点击播放');
+                    hideMusicUploadModal();
+
+                    // 自动播放音乐
+                    setTimeout(() => {
+                        playMusic();
+                    }, 500);
+                });
+
+                audio.addEventListener('error', function() {
+                    musicStatus.textContent = '音乐文件错误';
+                    showMusicHint('❌ 音乐文件格式不支持', 3000);
+                });
+            }
+        });
+
+        // 跳过上传
+        skipUploadBtn.addEventListener('click', function() {
+            hideMusicUploadModal();
+            musicStatus.textContent = '无背景音乐';
+            showMusicHint('🎵 已跳过音乐上传', 2000);
+        });
+
+        // 处理本地音乐上传（原有的上传功能）
+        localMusicInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                audio.src = objectUrl;
+                audio.load();
+
+                audio.addEventListener('canplaythrough', function() {
+                    isAudioLoaded = true;
+                    audioSource = 'local';
+                    musicStatus.textContent = '本地音乐已加载';
+                    showMusicHint('🎵 音乐加载成功，点击播放');
+                });
+
+                audio.addEventListener('error', function() {
+                    musicStatus.textContent = '音乐文件错误';
+                    showMusicHint('❌ 音乐文件格式不支持', 3000);
+                });
+            }
+        });
+
+        // 播放音乐
+        function playMusic() {
+            if (!audio || !isAudioLoaded || isPlaying) return;
+
+            try {
+                const playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        musicControl.textContent = '暂停音乐';
+                        musicStatus.textContent = '播放中...';
+                        musicHint.style.display = 'none';
+                        console.log('音乐开始播放');
+                    }).catch(error => {
+                        console.error('播放失败:', error);
+                        musicStatus.textContent = '播放失败';
+                        showMusicHint('❌ 播放失败，请点击播放按钮', 3000);
+
+                        if (error.name === 'NotAllowedError') {
+                            showMusicHint('🔇 请先与页面交互', 3000);
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('播放异常:', error);
+                musicStatus.textContent = '播放异常';
+            }
+        }
+
+        // 暂停音乐
+        function pauseMusic() {
+            if (!audio || !isPlaying) return;
+
+            try {
+                audio.pause();
+                isPlaying = false;
+                musicControl.textContent = '播放音乐';
+                musicStatus.textContent = '已暂停';
+            } catch (error) {
+                console.error('暂停失败:', error);
+            }
+        }
+
+        // 开始按钮事件
+        startButton.addEventListener('click', function() {
+            startScreen.style.display = 'none';
+            letterScreen.style.display = 'flex';
+            musicPlayer.style.display = 'block';
+
+            // 用户交互后尝试自动播放
+            if (isAudioLoaded && !isPlaying) {
+                setTimeout(() => {
+                    playMusic();
+                }, 1000);
+            }
+        });
+
+        // 音乐控制按钮
+        musicControl.addEventListener('click', function() {
+            if (!audio || !isAudioLoaded) {
+                showMusicHint('🎵 音乐未加载完成，请稍候...', 2000);
+                return;
+            }
+
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        });
+
+        // 音量控制
+        volumeControl.addEventListener('input', function() {
+            if (audio) {
+                audio.volume = this.value;
+            }
+            musicStatus.textContent = `音量: ${Math.round(this.value * 100)}%`;
+        });
+
+        // 继续到浪漫表白环节
+        continueToRomance.addEventListener('click', function() {
+            letterScreen.style.display = 'none';
+            romanceScreen.style.display = 'flex';
+            startRomanceSequence();
+        });
+
+        // 浪漫表白文字序列
+        function startRomanceSequence() {
+            const romances = ['romance1', 'romance2', 'romance3', 'romance4', 'romance5', 'romance6', 'romance7', 'romance8', 'romance9', 'romance10'];
+            let currentIndex = 0;
+
+            function showNextRomance() {
+                if (currentIndex > 0) {
+                    document.getElementById(romances[currentIndex - 1]).style.display = 'none';
+                }
+
+                if (currentIndex < romances.length) {
+                    const currentRomance = document.getElementById(romances[currentIndex]);
+                    currentRomance.style.display = 'block';
+                    currentRomance.classList.remove('fade-in');
+                    void currentRomance.offsetWidth;
+                    currentRomance.classList.add('fade-in');
+
+                    currentIndex++;
+
+                    const delay = currentIndex < romances.length ? 5000 : 6000;
+                    setTimeout(showNextRomance, delay);
+                } else {
+                    setTimeout(() => {
+                        continueToConfession.style.display = 'block';
+                        continueToConfession.classList.remove('fade-in');
+                        void continueToConfession.offsetWidth;
+                        continueToConfession.classList.add('fade-in');
+                    }, 3000);
+                }
+            }
+
+            romances.forEach(romanceId => {
+                document.getElementById(romanceId).style.display = 'none';
+            });
+
+            setTimeout(showNextRomance, 1000);
+        }
+
+        // 继续到表白环节
+        continueToConfession.addEventListener('click', function() {
+            romanceScreen.style.display = 'none';
+            dialog.style.display = 'block';
+            createHearts();
+            animate();
+        });
+
+        // 创建烟花效果
+        function createFireworks() {
+            const colors = ['#ff4d4d', '#ff6b6b', '#ff8e8e', '#ffb3b3', '#ffd700', '#ffed4e', '#4dff4d', '#6bff6b'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.left = '50%';
+                    firework.style.top = '50%';
+                    firework.style.setProperty('--tx', `${(Math.random() - 0.5) * 500}px`);
+                    firework.style.setProperty('--ty', `${(Math.random() - 0.5) * 500}px`);
+                    celebration.appendChild(firework);
+
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        // 庆祝效果
+        function startCelebration() {
+            celebration.style.display = 'flex';
+            createFireworks();
+
+            setInterval(createFireworks, 2000);
+
+            setTimeout(() => {
+                const closeHint = document.createElement('div');
+                closeHint.innerHTML = '💕 现在可以关闭页面了，我们开始甜甜的恋爱吧！';
+                closeHint.style.cssText = `
+                    position: fixed;
+                    bottom: 100px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    color: white;
+                    font-size: 18px;
+                    z-index: 10001;
+                    background: rgba(0, 0, 0, 0.7);
+                    padding: 15px 30px;
+                    border-radius: 25px;
+                    font-family: "Microsoft YaHei", sans-serif;
+                `;
+                document.body.appendChild(closeHint);
+            }, 10000);
+        }
+
+        // 创建爱心背景
+        function createHearts() {
+            hearts.innerHTML = '';
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                hearts.appendChild(heart);
+            }
+        }
+
+        // 动画效果
+        const words = [
+            "我爱你", "I Love You", "永远爱你", "好喜欢你",
+            "做我女朋友", "余生都是你", "陪你到老", "你是我的唯一",
+            "心动不已", "朝思暮想", "一生一世", "永不分离",
+            "执子之手", "与子偕老", "相濡以沫", "白首不离",
+            "怦然心动", "魂牵梦萦", "朝思暮想", "寤寐思服",
+            "你是我的一切", "我的全世界", "唯一心动", "永远守护"
+        ];
+
+        class Love {
+            constructor() {
+                this.reset();
+                this.size = 20 + Math.random() * 10;
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.f = Math.random() * 4 - 2;
+                this.speed = Math.random() * 1 + 0.5;
+                this.word = words[Math.floor(Math.random() * words.length)];
+                this.color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                this.opacity = Math.random() * 0.3 + 0.7;
+            }
+
+            draw() {
+                ctx.font = `bold ${this.size}px "Microsoft YaHei", sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = this.color.replace(')', `, ${this.opacity})`).replace('hsl', 'hsla');
+                ctx.shadowColor = 'rgba(255, 255, 255, 0.6)';
+                ctx.shadowBlur = 10;
+                ctx.fillText(this.word, this.x, this.y);
+                ctx.shadowBlur = 0;
+            }
+
+            move() {
+                if (this.y > -50) {
+                    this.y -= this.speed;
+                    this.x -= this.speed * Math.sin(this.f) * 0.3;
+                } else {
+                    this.reset();
+                    this.y = canvas.height + 50;
+                }
+            }
+        }
+
+        const objects = [];
+        for (let i = 0; i < 25; i++) {
+            objects.push(new Love());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            objects.forEach(obj => {
+                obj.move();
+                obj.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // 表白按钮事件
+        yesBtn.addEventListener('click', function() {
+            dialog.style.display = 'none';
+            musicPlayer.style.display = 'none';
+            startCelebration();
+        });
+
+        noBtn.addEventListener('mouseover', function() {
+            const dialogRect = dialog.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * (dialogRect.width - btnWidth - 40)) + 20;
+            const randomY = Math.floor(Math.random() * (dialogRect.height - btnHeight - 40)) + 20;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        });
+
+        noBtn.addEventListener('click', function() {
+            alert('💔 再给你一次机会！好好想想哦~ 💔');
+        });
+
+        // 页面加载完成
+        window.addEventListener('load', function() {
+            console.log('页面加载完成');
+            showMusicHint('🎵 初始化音乐系统...');
+
+            // 初始化音频系统
+            initAudio();
+        });
+    </script>
+</body>
+</html>
